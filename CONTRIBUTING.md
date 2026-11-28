@@ -10,6 +10,7 @@ Thanks for helping! Preflight is built to make a first contribution easy: every 
    - `tests/fixtures/<your-check-id>/good/`: a similar project it **must not** flag.
    - Need a fake secret? Write a placeholder such as `__STRIPE_LIVE__` (see `src/demo.js`). The tests fill in an obviously fake key, so the repo never contains anything that looks like a real one.
 3. **Run the tests.** `node --test`. The contract tests check your rule automatically. Add a focused test in `tests/rules/` if your check has edge cases.
+   Tip: `npm run test:watch` re-runs the tests when a test file or its dependency changes.
 
 Then add a row to [docs/rules.md](docs/rules.md), update the check count in the README, and open a PR.
 
