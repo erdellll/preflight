@@ -101,6 +101,10 @@ export async function main(argv, io) {
   const { values, positionals } = args;
   if (values.help) { io.stdout.write(HELP); return 0; }
   if (values.version) { io.stdout.write(`${version()}\n`); return 0; }
+  if (positionals.length > 1) {
+    io.stderr.write('Expected at most one project path. Run with --help for usage.\n');
+    return 2;
+  }
   if (!LEVELS[values['fail-on']]) {
     io.stderr.write(`--fail-on must be critical, warning or never (got "${values['fail-on']}").\n`);
     return 2;

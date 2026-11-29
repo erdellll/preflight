@@ -46,6 +46,13 @@ test('cli exits 2 for a missing path or a bad flag', async () => {
   assert.equal(await main(['--fail-on', 'sometimes'], io(empty()).io), 2);
 });
 
+test('cli rejects multiple project paths before scanning', async () => {
+  const { out, io: x } = io(fixtureDir('cors-wildcard', 'bad'));
+  assert.equal(await main(['.', '.'], x), 2);
+  assert.match(out.stderr, /one project path/);
+  assert.equal(out.stdout, '');
+});
+
 test('cli --html writes the file', async () => {
   const dir = empty();
   const { out, io: x } = io(dir);
