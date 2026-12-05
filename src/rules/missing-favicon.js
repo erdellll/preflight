@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-const HTML_ENTRY = /(?:^|\/)index\.html$/;
+const HTML_ENTRY = /^(?:index\.html|(?:public|src)\/index\.html)$/;
 const LAYOUT = /^((?:.*\/)?)((?:src\/)?app)\/layout\.(?:tsx|jsx|js|ts)$/;
 const ICON_LINK = /<link[^>]+rel=["'](?:shortcut )?icon["']/i;
 const NEXT_ICON_EXT = ['ico', 'png', 'jpg', 'jpeg', 'svg', 'js', 'ts', 'tsx', 'jsx'];
