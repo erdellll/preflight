@@ -34,7 +34,7 @@ Open a "False positive" issue with the smallest snippet that triggers it. Those 
 ## Pull requests
 
 - One check or one fix per PR.
-- `node --test` passes on Node 20 and 22 (CI runs both).
+- `node --test` passes on Node 20, 22 and 24 (CI runs all three).
 - Use [Conventional Commits](https://www.conventionalcommits.org/) titles: `feat(rules): add firebase-rules-open`, `fix(rules): ...`, `docs: ...`.
 - AI-assisted contributions are welcome. Please say so in the PR and make sure you understand every line you submit.
 
