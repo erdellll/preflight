@@ -11,8 +11,9 @@ const SECRET_WORD = /SECRET|SERVICE_ROLE|PRIVATE|PASSWORD|PASSWD|ACCESS_TOKEN|AP
 /**
  * Providers whose browser key is public by design: Firebase's web API key, Google Maps and Mapbox
  * tokens are restricted by domain, not kept secret, so `VITE_FIREBASE_API_KEY` is correct.
+ * Match Firebase exactly so private variables cannot inherit the web-key exemption.
  */
-const PUBLIC_BY_DESIGN = /FIREBASE|GOOGLE_MAPS|MAPS_API|MAPBOX|ALGOLIA_SEARCH|RECAPTCHA_SITE|POSTHOG|SENTRY_DSN/i;
+const PUBLIC_BY_DESIGN = /(?:^FIREBASE_API_KEY$|GOOGLE_MAPS|MAPS_API|MAPBOX|ALGOLIA_SEARCH|RECAPTCHA_SITE|POSTHOG|SENTRY_DSN)/i;
 const ASSIGNMENT = new RegExp(`^\\s*(?:export\\s+)?((?:${PUBLIC_PREFIXES.join('|')})[A-Za-z0-9_]*)\\s*=`);
 
 /** Every public variable name an `.env` file declares. */
