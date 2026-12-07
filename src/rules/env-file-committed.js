@@ -1,6 +1,6 @@
 const ENV_FILE = /(?:^|\/)\.env(?:\.[\w.-]+)?$/;
 const SAFE = /\.?(?:example|sample|template|defaults|dist)$/;
-const PUBLIC_PREFIX = /^(?:VITE_|NEXT_PUBLIC_)/;
+const PUBLIC_PREFIX = /^(?:VITE_|NEXT_PUBLIC_|EXPO_PUBLIC_|REACT_APP_)/;
 
 function isPublicOnly(content) {
   const keys = content
