@@ -4,8 +4,8 @@ import path from 'node:path';
 
 const APP_LAYOUT = /^((?:.*\/)?)((?:src\/)?app)\/layout\.(?:tsx|jsx|js|ts)$/;
 const PAGES_APP = /^((?:.*\/)?)(?:src\/)?pages\/_app\.(?:tsx|jsx|js|ts)$/;
-const ASTRO_CONFIG = /^(?:.*\/)?astro\.config\.(?:mjs|js|cjs|ts|mts|cts)$/;
-const SVELTE_CONFIG = /^(?:.*\/)?svelte\.config\.(?:js|cjs|ts|mjs)$/;
+const ASTRO_CONFIG = /^((?:.*\/)?)astro\.config\.(?:mjs|js|cjs|ts|mts|cts)$/;
+const SVELTE_CONFIG = /^((?:.*\/)?)svelte\.config\.(?:js|cjs|ts|mjs)$/;
 
 const EXTENSIONS = ['tsx', 'jsx', 'js', 'ts'];
 
@@ -67,20 +67,37 @@ export default {
       }
     }
 
-    if (hasAstro && !anyExists(project.root, ['src/pages/404.astro', 'pages/404.astro'])) {
-      findings.push({
-        file: files.find((file) => ASTRO_CONFIG.test(file)),
-        message: 'Astro project has no custom 404 page.',
-        fix: 'Add src/pages/404.astro to create a custom 404 page.',
-      });
+    if (hasAstro) {
+      for (const file of files) {
+        const match = ASTRO_CONFIG.exec(file);
+        if (!match) continue;
+
+        const [, dir] = match;
+        const candidates = [`${dir}src/pages/404.astro`, `${dir}pages/404.astro`];
+        if (!anyExists(project.root, candidates)) {
+          findings.push({
+            file,
+            message: 'Astro project has no custom 404 page.',
+            fix: 'Add src/pages/404.astro to create a custom 404 page.',
+          });
+        }
+      }
     }
 
-    if (hasSvelteKit && !anyExists(project.root, ['src/routes/+error.svelte'])) {
-      findings.push({
-        file: files.find((file) => SVELTE_CONFIG.test(file)),
-        message: 'SvelteKit project has no custom error page.',
-        fix: 'Add src/routes/+error.svelte to provide a custom error page.',
-      });
+    if (hasSvelteKit) {
+      for (const file of files) {
+        const match = SVELTE_CONFIG.exec(file);
+        if (!match) continue;
+
+        const [, dir] = match;
+        if (!anyExists(project.root, [`${dir}src/routes/+error.svelte`])) {
+          findings.push({
+            file,
+            message: 'SvelteKit project has no custom error page.',
+            fix: 'Add src/routes/+error.svelte to provide a custom error page.',
+          });
+        }
+      }
     }
 
     return findings;

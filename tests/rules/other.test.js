@@ -61,6 +61,13 @@ test('missing-404-page is quiet with an Astro 404 page', async () => {
   );
 });
 
+test('missing-404-page accepts an Astro 404 page beside a nested config', async () => {
+  assert.deepEqual(
+    notFound.check(await fixtureProject('missing-404-page', 'good-astro-nested')),
+    [],
+  );
+});
+
 test('missing-404-page flags a SvelteKit project without an error page', async () => {
   const f = notFound.check(await fixtureProject('missing-404-page', 'bad-svelte'));
   assert.equal(f.length, 1);
@@ -70,6 +77,13 @@ test('missing-404-page flags a SvelteKit project without an error page', async (
 test('missing-404-page is quiet with a SvelteKit error page', async () => {
   assert.deepEqual(
     notFound.check(await fixtureProject('missing-404-page', 'good-svelte')),
+    [],
+  );
+});
+
+test('missing-404-page accepts a SvelteKit error page beside a nested config', async () => {
+  assert.deepEqual(
+    notFound.check(await fixtureProject('missing-404-page', 'good-svelte-nested')),
     [],
   );
 });
