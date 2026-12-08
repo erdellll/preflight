@@ -42,6 +42,26 @@ test('env-file-committed skips public-only production variables', async () => {
   );
 });
 
+// Expo and CRA embed `EXPO_PUBLIC_` / `REACT_APP_` values in the client
+// bundle, the way Vite and Next.js do with theirs (#185).
+test('env-file-committed skips Expo and CRA public-only variables', async () => {
+  assert.deepEqual(
+    envFile.check(
+      await fixtureProject('env-file-committed', 'good-public-expo-cra'),
+    ),
+    [],
+  );
+});
+
+test('env-file-committed flags an Expo file that also holds a private variable', async () => {
+  const findings = envFile.check(
+    await fixtureProject('env-file-committed', 'bad-public-expo-cra'),
+  );
+
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].file, '.env.production');
+});
+
 test('env-file-committed flags production files containing private variables', async () => {
   const findings = envFile.check(
     await fixtureProject('env-file-committed', 'bad-public'),

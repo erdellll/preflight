@@ -1,6 +1,11 @@
 const ENV_FILE = /(?:^|\/)\.env(?:\.[\w.-]+)?$/;
 const SAFE = /\.?(?:example|sample|template|defaults|dist)$/;
-const PUBLIC_PREFIX = /^(?:VITE_|NEXT_PUBLIC_)/;
+// Names a bundler embeds in the client bundle, so their values are public by
+// construction: Vite, Next.js, Expo and Create React App. The prefixes are the
+// documented ones for each tool — `EXPO_PUBLIC_` for Expo and `REACT_APP_` for
+// CRA. A file that mixes one of these with a private name is still flagged,
+// because `every` below requires every key to be public.
+const PUBLIC_PREFIX = /^(?:VITE_|NEXT_PUBLIC_|EXPO_PUBLIC_|REACT_APP_)/;
 
 function isPublicOnly(content) {
   const keys = content
