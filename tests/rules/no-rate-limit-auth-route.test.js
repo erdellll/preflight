@@ -37,3 +37,16 @@ test('no-rate-limit-auth-route flags a POST register route once when package.jso
   assert.equal(findings.length, 1);
   assert.equal(findings[0].file, 'server.js');
 });
+
+test('no-rate-limit-auth-route does not match auth prefixes in hyphenated route names', () => {
+  assert.deepEqual(
+    rule.check(project({
+      'package.json': '{}',
+      'server.js': [
+        "app.post('/register-device', h)",
+        "router.post('/login-callback', h)",
+      ].join('\n'),
+    })),
+    [],
+  );
+});

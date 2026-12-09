@@ -4,7 +4,7 @@ const LIMITERS = /express-rate-limit|@upstash\/ratelimit|rate-limiter-flexible/;
 const NEXT_AUTH_ROUTE =
   /(^|\/)api\/(login|signup|sign-up|register|reset-password|forgot-password)\/route\.(ts|js)$/;
 const EXPRESS_AUTH_ROUTE =
-  /(?:app|router)\.(?:post|all)\s*\(\s*['"`][^'"`]*\/(login|signup|sign-?up|register|reset-password|forgot-password)\b/;
+  /(?:app|router)\.(?:post|all)\s*\(\s*['"`][^'"`]*\/(login|signup|sign-?up|register|reset-password|forgot-password)(?![\w-])/;
 
 export default {
   id: 'no-rate-limit-auth-route',
