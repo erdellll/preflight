@@ -1,7 +1,7 @@
 const ENV_FILE = /(?:^|\/)\.env(?:\.[\w.-]+)?$/;
 const CODE = /\.(?:js|jsx|mjs|cjs|ts|tsx)$/;
 /** Anything under this prefix ships to the browser; the name is what makes it a secret. */
-const PUBLIC_NAME = /\bNEXT_PUBLIC_[A-Z0-9_]*/g;
+const PUBLIC_NAME = /\bNEXT_PUBLIC_[A-Za-z0-9_]*/g;
 /**
  * The part of a public variable's name that says it must not be public. `ANON` and `PUBLISHABLE`
  * are deliberately absent: Supabase's anon key and Stripe's publishable key are meant for the
