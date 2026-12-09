@@ -1,7 +1,7 @@
 const PYTHON = /\.py$/;
 const JAVASCRIPT = /\.(?:js|jsx|mjs|cjs|ts|tsx)$/;
 /** A settings file the app really starts from, not a test's or a developer's own override. */
-const NOT_PRODUCTION = /(?:^|\/)(?:tests?|spec|__tests__)\/|(?:^|\/)local_settings\.py$/;
+const NOT_PRODUCTION = /(?:^|\/)(?:tests?|spec|__tests__)\/|(?:^|\/)local_settings\.py$|\.(?:test|spec)\.[^.]+$|(?:^|\/)test_[^\/]+\.py$|[^\/]+_test\.py$/;
 /** `DEBUG = True`: the value is the literal, not an expression that reads one at runtime. */
 const DJANGO_DEBUG = /^\s*DEBUG\s*=\s*True\s*(?:#.*)?$/;
 /** `app.run(debug=True)` and `app.run(..., debug = True, ...)`. */

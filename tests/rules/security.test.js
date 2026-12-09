@@ -5,6 +5,7 @@ import envFile from '../../src/rules/env-file-committed.js';
 import secret from '../../src/rules/secret-in-client.js';
 import rls from '../../src/rules/supabase-rls-disabled.js';
 import webhook from '../../src/rules/stripe-webhook-unverified.js';
+import debugMode from '../../src/rules/debug-mode-production.js';
 import { isClientFile } from '../../src/rules/_client-paths.js';
 
 test('env-file-committed flags .env with no gitignore', async () => {
@@ -88,4 +89,13 @@ test('stripe-webhook-unverified flags a handler without constructEvent', async (
 
 test('stripe-webhook-unverified is quiet when verified or not a webhook', async () => {
   assert.deepEqual(webhook.check(await fixtureProject('stripe-webhook-unverified', 'good')), []);
+});
+
+test('debug-mode-production skips test file names but still flags shipping code', async () => {
+  const testFiles = ['app.test.ts', 'app.test.tsx', 'app.spec.js', 'app_test.py', 'test_app.py'];
+  const project = { files: testFiles, lines: () => ['DEBUG = True', "app.set('env', 'development')"] };
+  assert.deepEqual(debugMode.check(project), []);
+
+  const bad = debugMode.check(await fixtureProject('debug-mode-production', 'bad'));
+  assert.deepEqual([...new Set(bad.map((f) => f.file))], ['app.py', 'project/settings.py', 'server.ts']);
 });
