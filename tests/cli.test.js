@@ -83,13 +83,22 @@ test('cli --ignore stays quiet for ids that exist', async () => {
 
 // Each --demo run copied the sample app into a new temp folder and left it there (#25): three runs
 // left three folders, and they accumulated in the OS temp dir for the life of the machine.
+// The run gets a private TMPDIR: node --test runs test files in parallel, and demo.test.js creates
+// its own preflight-demo-* folders in the shared temp dir, which looked like a leak here.
 test('cli --demo removes the folder it copied the sample app into', async () => {
-  const before = new Set(readdirSync(tmpdir()));
-  assert.equal(await main(['--demo', '--fail-on', 'never'], io(empty()).io), 0);
-  const created = readdirSync(tmpdir()).filter(
-    (name) => name.startsWith('preflight-demo-') && !before.has(name),
-  );
-  assert.deepEqual(created, [], `the run left ${created.join(', ')} behind`);
+  const cwd = empty();
+  const scratch = mkdtempSync(path.join(tmpdir(), 'preflight-demo-check-'));
+  const previousTmp = process.env.TMPDIR;
+  process.env.TMPDIR = scratch;
+  try {
+    assert.equal(await main(['--demo', '--fail-on', 'never'], io(cwd).io), 0);
+    const created = readdirSync(scratch).filter((name) => name.startsWith('preflight-demo-'));
+    assert.deepEqual(created, [], `the run left ${created.join(', ')} behind`);
+  } finally {
+    if (previousTmp === undefined) delete process.env.TMPDIR;
+    else process.env.TMPDIR = previousTmp;
+    rmSync(scratch, { recursive: true, force: true });
+  }
 });
 
 test('cli --version and --help', async () => {

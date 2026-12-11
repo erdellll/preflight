@@ -54,7 +54,9 @@ function callArguments(text, open) {
 /** The text of a string literal argument, or null when the argument is not one. */
 function literalValue(argument) {
   const match = /^(['"`])((?:\\.|(?!\1)[^\\])*)\1$/.exec(argument);
-  return match ? match[2] : null;
+  // A template literal with `${...}` is assembled at runtime, so it is not a hard-coded secret.
+  if (!match || (match[1] === '`' && match[2].includes('${'))) return null;
+  return match[2];
 }
 
 /** A hard-coded secret has to be long enough to resist guessing; 32 bytes is the HS256 minimum. */

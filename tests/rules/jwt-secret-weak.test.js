@@ -35,3 +35,10 @@ test('jwt-secret-weak flags a short secret once when the first argument is an ar
   assert.equal(findings.length, 1);
   assert.equal(findings[0].file, 'src/auth.ts');
 });
+
+test('jwt-secret-weak does not flag a secret interpolated into a template literal', () => {
+  assert.deepEqual(
+    rule.check(project({ 'src/auth.ts': 'jwt.sign(payload, `${process.env.JWT_SECRET}`)' })),
+    [],
+  );
+});
