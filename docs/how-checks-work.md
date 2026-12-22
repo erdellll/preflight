@@ -19,7 +19,7 @@ Every check comes with two small example projects in [`tests/fixtures`](../tests
 - `bad/` contains the mistake. The check must report it, with an explanation and a fix.
 - `good/` is a similar project done correctly. The check must report nothing.
 
-The test suite applies this to every check automatically, so a check can't be merged without both. CI runs the suite on Node.js 20, 22 and 24 for every change. Checks with known edge cases also have their own file in [`tests/rules`](../tests/rules).
+The test suite applies this to every check automatically, so a check that is missing either one fails. CI runs the suite on Node.js 20, 22 and 24 for every change. Checks with known edge cases also have their own file in [`tests/rules`](../tests/rules).
 
 ## Security checks and the weaknesses they map to
 
