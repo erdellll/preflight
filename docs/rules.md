@@ -18,8 +18,8 @@ Every check lives in `src/rules/<id>.js`. Want one that isn't here? [Add it](../
 | `debug-mode-production` | Security | warning | Django `DEBUG = True`, Flask `app.run(debug=True)` or Express `app.set('env', 'development')` outside `tests/` |
 | `sql-string-concat` | Security | warning | SQL built with a template literal or `+` from a value that comes from a request, instead of a bound parameter |
 | `no-error-monitoring` | Reliability | info | A JavaScript app with no Sentry, PostHog, Bugsnag, Rollbar or LogRocket |
-| `missing-lockfile` | Reliability | info | A `package.json` with dependencies but no lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` or `bun.lockb`) |
-| `no-rate-limit-auth-route` | Reliability | warning | A login, sign-up or password-reset route with no  rate-limiting dependency installed |
+| `missing-lockfile` | Reliability | info | A `package.json` with dependencies but no lockfile (`package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock` or `bun.lockb`) |
+| `no-rate-limit-auth-route` | Reliability | warning | A login, sign-up or password-reset route with no rate-limiting dependency installed |
 | `localhost-url-in-prod-config` | Reliability | warning | `http://localhost` or `127.0.0.1` in client code or production config |
 | `no-privacy-policy` | Launch basics | warning | An app that signs users up or collects emails but has no privacy page |
 | `no-terms-of-service` | Launch basics | warning | An app that takes payments (Stripe, Lemon Squeezy, Paddle or RevenueCat) with no terms page or route 
