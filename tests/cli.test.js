@@ -115,6 +115,7 @@ test('cli --version and --help', async () => {
   const h = io(empty());
   assert.equal(await main(['--help'], h.io), 0);
   assert.match(h.out.stdout, /--fail-on/);
+  assert.match(h.out.stdout, /Exit codes/);
 });
 
 // `--html report.htm` was read as the folder to scan, so the run failed with "Folder not found"
