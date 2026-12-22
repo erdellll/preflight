@@ -59,6 +59,11 @@ Options
 
 Silence one finding with a comment on the line or the line above:
   // preflight-ignore <check-id>
+
+Exit codes
+  0  no finding reached the --fail-on level
+  1  at least one finding reached the --fail-on level
+  2  bad arguments, or a folder that doesn't exist
 `;
 
 function version() {
