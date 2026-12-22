@@ -30,7 +30,7 @@ It needs Node.js 20 or later and no account. The scan runs on your machine and y
 AI tools let people with no security background build and launch an app in a weekend. The mistakes that expose their users are well known and usually quick to fix, but nobody tells them before launch.
 
 - **Open databases.** A March 2025 scan of 1,645 projects showcased by the app builder Lovable found [170 with inadequate Supabase row-level security](https://mattpalmer.io/posts/2025/05/statement-on-CVE-2025-48757/). (Lovable disputes the resulting CVE, saying customers are responsible for protecting their app's data.)
-- **Open storage rules.** In 2024, researchers estimated that misconfigured Firebase sites had exposed [about 125 million user records](https://env.fail/posts/firewreck-1/).
+- **Open Firebase rules.** In 2024, researchers estimated that misconfigured Firebase sites had exposed [about 125 million user records](https://env.fail/posts/firewreck-1/).
 - **Leaked keys.** GitGuardian counted [28.65 million new hardcoded secrets](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/) in public GitHub commits in 2025.
 
 Professional teams have security reviews and paid scanners. Preflight is for everyone else: one command, plain-English explanations, no cost.
@@ -47,7 +47,7 @@ Professional teams have security reviews and paid scanners. Preflight is for eve
 
 ## Why you can trust a finding
 
-- **Every check is tested both ways.** It must flag a broken example project and stay silent on a correct one, or it can't be merged.
+- **Every check is tested both ways.** It must flag a broken example project and stay silent on a correct one, or the tests fail.
 - **Nothing is hidden.** Each check is one short, readable file in [`src/rules`](src/rules), with no runtime dependencies.
 - **Your secrets stay secret.** Reports say which kind of key was found and where, never the key itself.
 
