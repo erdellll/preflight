@@ -11,6 +11,19 @@ test('score: no results is 100 / A', () => {
   assert.deepEqual(s.counts, { critical: 0, warning: 0, info: 0 });
 });
 
+test('score: one info finding is 99 / A', () => {
+  const s = score([r('info')]);
+  assert.equal(s.score, 99);
+  assert.equal(s.grade, 'A');
+  assert.deepEqual(s.counts, { critical: 0, warning: 0, info: 1 });
+});
+
+test('score: three critical findings are 55 / D', () => {
+  const s = score([r('critical'), r('critical'), r('critical')]);
+  assert.equal(s.score, 55);
+  assert.equal(s.grade, 'D');
+});
+
 test('score: one critical + two warnings is 75 / C', () => {
   const s = score([r('critical'), r('warning', 'launch'), r('warning', 'launch')]);
   assert.equal(s.score, 75);
@@ -26,10 +39,14 @@ test('score: clamps at 0', () => {
 });
 
 test('grade boundaries', () => {
+  assert.equal(gradeFor(100), 'A');
   assert.equal(gradeFor(90), 'A');
   assert.equal(gradeFor(89), 'B');
   assert.equal(gradeFor(80), 'B');
+  assert.equal(gradeFor(79), 'C');
   assert.equal(gradeFor(70), 'C');
+  assert.equal(gradeFor(69), 'D');
   assert.equal(gradeFor(50), 'D');
   assert.equal(gradeFor(49), 'F');
+  assert.equal(gradeFor(0), 'F');
 });
