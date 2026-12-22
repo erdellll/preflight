@@ -43,6 +43,24 @@ preflight:
 
 This runs Preflight on merge requests and fails the pipeline on critical findings, matching the GitHub Actions job above.
 
+## Bitbucket Pipelines
+
+Create `bitbucket-pipelines.yml` in the repository root:
+
+```yaml
+image: node:20
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Preflight
+          script:
+            - npx vibe-preflight --fail-on critical
+```
+
+This runs Preflight on pull requests from any branch and fails the pipeline on critical findings.
+
 ## Failing the build
 
 `--fail-on` sets the lowest finding level that fails the run: `critical` fails only on critical findings, `warning` also fails on warnings, and `never` always passes, so the report is advisory only.
