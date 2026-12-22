@@ -30,6 +30,19 @@ The JSON report contains the following top-level fields:
 | `results` | Individual findings detected during the scan |
 | `rulesRun` | Number of checks executed |
 | `filesScanned` | Number of project files scanned |
+| `unknownIgnore` | Ignored check ids that matched no check; only present when an ignored id matches no check |
+
+For example, a typo in an ignored id:
+
+```
+npx vibe-preflight --json --ignore cors-wildcrd
+```
+
+adds this field to the report:
+
+```
+"unknownIgnore": ["cors-wildcrd"]
+```
 
 ## Understanding a Finding
 
