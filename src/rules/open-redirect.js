@@ -1,6 +1,7 @@
 // Redirects (`res.redirect`, Next.js `redirect`) whose target comes
-// straight from user input, with no allow-list check.
-const QUERY_REDIRECT = /\.redirect\s*\(\s*req\.(query|body|params|headers)\b/;
+// straight from user input, with no allow-list check. Express also
+// accepts an optional status code: `res.redirect(302, target)`.
+const QUERY_REDIRECT = /\.redirect\s*\(\s*(?:\d{3}\s*,\s*)?req\.(query|body|params|headers)\b/;
 const SEARCH_PARAMS_REDIRECT = /\bredirect\s*\(\s*[\w.]*searchParams\.get\s*\(/;
 
 export default {

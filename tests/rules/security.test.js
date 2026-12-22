@@ -5,6 +5,7 @@ import envFile from '../../src/rules/env-file-committed.js';
 import secret from '../../src/rules/secret-in-client.js';
 import rls from '../../src/rules/supabase-rls-disabled.js';
 import webhook from '../../src/rules/stripe-webhook-unverified.js';
+import openRedirect from '../../src/rules/open-redirect.js';
 import { isClientFile } from '../../src/rules/_client-paths.js';
 
 test('env-file-committed flags .env with no gitignore', async () => {
@@ -88,4 +89,17 @@ test('stripe-webhook-unverified flags a handler without constructEvent', async (
 
 test('stripe-webhook-unverified is quiet when verified or not a webhook', async () => {
   assert.deepEqual(webhook.check(await fixtureProject('stripe-webhook-unverified', 'good')), []);
+});
+
+test('open-redirect flags Express redirects with a status code', async () => {
+  const findings = openRedirect.check(await fixtureProject('open-redirect', 'bad'));
+  const statusLines = findings
+    .filter((f) => f.file.endsWith('server-status.js'))
+    .map((f) => f.line)
+    .sort((a, b) => a - b);
+  assert.deepEqual(statusLines, [4, 5]);
+});
+
+test('open-redirect is quiet on fixed redirect targets', async () => {
+  assert.deepEqual(openRedirect.check(await fixtureProject('open-redirect', 'good')), []);
 });
