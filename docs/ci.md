@@ -26,6 +26,29 @@ jobs:
       - run: npx vibe-preflight --fail-on critical
 ```
 
+## CircleCI
+
+Create `.circleci/config.yml`:
+
+```yaml
+version: 2.1
+
+jobs:
+  preflight:
+    docker:
+      - image: cimg/node:20.19
+    steps:
+      - checkout
+      - run: npx vibe-preflight --fail-on critical
+
+workflows:
+  check:
+    jobs:
+      - preflight
+```
+
+This runs Preflight on every push and fails the build on critical findings.
+
 ## GitLab CI
 
 Create `.gitlab-ci.yml` in the repository root:
