@@ -1,7 +1,7 @@
 {
   "name": "vibe-preflight",
   "version": "0.2.0",
-  "description": "Is your vibe-coded app ready to launch? One command checks for leaked keys, open databases and missing launch basics, then gives you a report card.",
+  "description": "Find leaked keys, open databases, unverified payments and missing launch basics in a web app before you launch, with a fix for every finding.",
   "type": "module",
   "bin": {
     "vibe-preflight": "bin/preflight.js",

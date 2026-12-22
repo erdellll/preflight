@@ -1,6 +1,6 @@
 {
   "name": "preflight",
-  "description": "Check whether your vibe-coded app is ready to launch: leaked keys, open databases, unverified payments and missing launch basics, with a fix for every finding.",
+  "description": "Find leaked keys, open databases, unverified payments and missing launch basics in a web app before you launch, with a fix for every finding.",
   "version": "0.2.0",
   "author": { "name": "erdellll" },
   "homepage": "https://github.com/erdellll/preflight",

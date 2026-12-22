@@ -1,6 +1,6 @@
 # Checks
 
-Every check lives in `src/rules/<id>.js`. Want one that isn't here? [Add it](../CONTRIBUTING.md), it's usually under 40 lines.
+Every check lives in `src/rules/<id>.js`. Want one that isn't here? [Add it](../CONTRIBUTING.md), it's usually under 40 lines. For how checks are tested and what they can't see, read [How the checks work](how-checks-work.md).
 
 | Check | Category | Severity | Flags |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Every check lives in `src/rules/<id>.js`. Want one that isn't here? [Add it](../
 | `no-rate-limit-auth-route` | Reliability | warning | A login, sign-up or password-reset route with no rate-limiting dependency installed |
 | `localhost-url-in-prod-config` | Reliability | warning | `http://localhost` or `127.0.0.1` in client code or production config |
 | `no-privacy-policy` | Launch basics | warning | An app that signs users up or collects emails but has no privacy page |
-| `no-terms-of-service` | Launch basics | warning | An app that takes payments (Stripe, Lemon Squeezy, Paddle or RevenueCat) with no terms page or route 
+| `no-terms-of-service` | Launch basics | warning | An app that takes payments (Stripe, Lemon Squeezy, Paddle or RevenueCat) with no terms page or route |
 | `missing-meta-tags` | Launch basics | warning | An `index.html` or Next.js root layout without a title, description or share image |
 | `missing-favicon` | Launch basics | info | An `index.html` or Next.js root layout with no `favicon.ico`, `icon.png`, `app/icon.*` or `<link rel="icon">` |
 | `missing-robots-txt` | Launch basics | info | An `index.html`, Next.js root layout or `pages/_app` with no `robots.txt` (root or `public/`) and no `app/robots.*` route |

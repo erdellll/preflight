@@ -5,7 +5,7 @@
     {
       "name": "preflight",
       "source": "./",
-      "description": "Check whether your vibe-coded app is ready to launch, with a fix for every finding."
+      "description": "Find leaked keys, open databases, unverified payments and missing launch basics in a web app before you launch, with a fix for every finding."
     }
   ]
 }

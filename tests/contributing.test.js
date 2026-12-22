@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import template from '../src/rules/_template.js';
@@ -51,11 +51,9 @@ test('every finding fix ends with a full stop', async () => {
 });
 
 test('contributor docs and templates exist', () => {
-  for (const p of ['CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', '.github/pull_request_template.md', '.github/ISSUE_TEMPLATE/new-check.yml', '.github/ISSUE_TEMPLATE/false-positive.yml', '.github/workflows/ci.yml', 'docs/seed-issues.md']) {
+  for (const p of ['CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', '.github/pull_request_template.md', '.github/ISSUE_TEMPLATE/new-check.yml', '.github/ISSUE_TEMPLATE/false-positive.yml', '.github/workflows/ci.yml']) {
     assert.ok(existsSync(root(p)), p);
   }
-  const seeds = readFileSync(root('docs/seed-issues.md'), 'utf8');
-  assert.ok((seeds.match(/^## /gm) ?? []).length >= 15, 'at least 15 seed issues');
 });
 
 test("every rule's id matches its file name", async () => {

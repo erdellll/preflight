@@ -43,7 +43,7 @@ const closestId = (typed, ids) => {
   return bestDistance <= limit ? best : null;
 };
 
-const HELP = `vibe-preflight: is your vibe-coded app ready to launch?
+const HELP = `vibe-preflight: find common security and launch mistakes in a web app
 
 Usage
   npx vibe-preflight [path] [options]

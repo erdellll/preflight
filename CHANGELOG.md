@@ -8,6 +8,28 @@ format.
 
 ## [Unreleased]
 
+### Added
+
+- 13 new checks (now 23 in total): `console-log-secrets`, `debug-mode-production`, `firebase-rules-open`, `jwt-secret-weak`, `localhost-url-in-prod-config`, `missing-404-page`, `missing-lockfile`, `next-public-secret`, `no-rate-limit-auth-route`, `no-terms-of-service`, `open-redirect`, `sql-string-concat` and `vite-env-secret-prefix`.
+- README translations in Spanish, Brazilian Portuguese, French, German, Turkish, Indonesian, Simplified Chinese, Japanese, Korean and Russian.
+- A CI guide with examples for GitHub Actions, GitLab, CircleCI and Bitbucket.
+- `docs/how-checks-work.md`: how checks are tested, the CWE types they map to and their limits.
+- `--help` lists the exit codes.
+
+### Changed
+
+- Rewrote the README and replaced the outdated report image.
+
+### Fixed
+
+- Passing more than one project path is now an error instead of being ignored.
+- `env-file-committed` recognises public Expo and Create React App variables.
+- `missing-favicon` and `missing-robots-txt` look only at real entry pages.
+
+### Removed
+
+- Internal planning documents from `docs/`.
+
 ## [0.2.0] - 2026-11-26
 
 ### Added
