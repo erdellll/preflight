@@ -143,3 +143,19 @@ test('cli --html into a missing folder says so and exits 2', async () => {
   assert.match(out.stderr, /folder does not exist/i);
   assert.doesNotMatch(out.stderr, /ENOENT|at Object\.<anonymous>|node:internal/);
 });
+
+
+// The help documents `--html [file]`, and `--html=report.txt` already writes
+// that file, but the spaced form only accepted names ending in .html/.htm and
+// treated any other name as the project path.
+test('cli --html accepts a spaced output filename that is not .html', async () => {
+  const dir = fixtureDir('secret-in-client', 'bad');
+  const { out, io: x } = io(dir);
+  const code = await main([dir, '--json', '--fail-on', 'never', '--html', 'report.txt'], x);
+  assert.equal(code, 0);
+  const written = path.join(dir, 'report.txt');
+  assert.ok(existsSync(written), '--html report.txt wrote nothing');
+  assert.match(readFileSync(written, 'utf8').toLowerCase(), /^<!doctype html/);
+  assert.doesNotMatch(out.stderr, /Folder not found/);
+  rmSync(written, { force: true });
+});

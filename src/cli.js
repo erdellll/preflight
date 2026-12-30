@@ -83,7 +83,11 @@ export async function main(argv, io) {
     for (let i = 0; i < argv.length; i++) {
       if (argv[i] === '--html') {
         const next = argv[i + 1];
-        norm.push('--html', next && !next.startsWith('-') && /\.html?$/i.test(next) ? argv[++i] : 'preflight-report.html');
+        const isArg = next && !next.startsWith('-');
+        // A token naming an existing folder is the project path, not the report file.
+        const resolved = isArg ? path.resolve(io.cwd, next) : '';
+        const isDir = isArg && existsSync(resolved) && statSync(resolved).isDirectory();
+        norm.push('--html', isArg && !isDir ? argv[++i] : 'preflight-report.html');
       } else norm.push(argv[i]);
     }
     args = parseArgs({
