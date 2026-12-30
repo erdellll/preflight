@@ -15,11 +15,13 @@ const plural = (n, word) => `${n} ${word}${n === 1 || word === 'info' ? '' : 's'
 export function renderTerminal(report, opts = {}) {
   const color = opts.color ?? (Boolean(process.stdout.isTTY) && !process.env.NO_COLOR);
   const c = palette(color);
-  const inner = Math.max(40, (opts.width ?? 50) - 2);
+  const { critical, warning, info } = report.counts;
+  // The counts row is the only card line that grows with the scan; widen the card to hold it.
+  const countsRow = `  ${c.red(`${critical} critical`)} · ${c.yellow(plural(warning, 'warning'))} · ${c.gray(`${info} info`)} · ${c.dim(`${report.rulesRun} checks`)}`;
+  const inner = Math.max(40, (opts.width ?? 50) - 2, [...stripAnsi(countsRow)].length + 1);
   const row = (text = '') => `│${text}${' '.repeat(Math.max(0, inner - [...stripAnsi(text)].length))}│`;
   const gc = c[gradeColor(report.grade)];
   const filled = Math.round((report.score / 100) * BAR_CELLS);
-  const { critical, warning, info } = report.counts;
 
   const head = `  ${c.bold('PREFLIGHT')}`;
   const tag = c.dim('vibe-preflight');
@@ -29,7 +31,7 @@ export function renderTerminal(report, opts = {}) {
     row(),
     row(`      ${gc(c.bold(`${report.score} / 100`))}     ${gc(c.bold(`Grade ${report.grade}`))}`),
     row(`      ${gc('█'.repeat(filled))}${c.dim('░'.repeat(BAR_CELLS - filled))}`),
-    row(`  ${c.red(`${critical} critical`)} · ${c.yellow(plural(warning, 'warning'))} · ${c.gray(`${info} info`)} · ${c.dim(`${report.rulesRun} checks`)}`),
+    row(countsRow),
     `╰${'─'.repeat(inner)}╯`,
     '',
   ];

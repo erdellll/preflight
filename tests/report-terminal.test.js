@@ -51,3 +51,18 @@ test('every box line has the same visible width', () => {
   const widths = new Set(box.map((l) => [...l.replace(/\x1b\[[0-9;]*m/g, '')].length));
   assert.equal(widths.size, 1, [...widths].join(','));
 });
+
+test('the card widens to fit crowded counts instead of tearing its right border', () => {
+  const crowded = { ...report, rulesRun: 24, counts: { critical: 30, warning: 20, info: 10 } };
+  const strip = (l) => l.replace(/\x1b\[[0-9;]*m/g, '');
+  const boxWidths = (out) => new Set(out.split('\n').filter((l) => /^[│╭╰]/.test(strip(l))).map((l) => [...strip(l)].length));
+  for (const color of [false, true]) {
+    const out = renderTerminal(crowded, { color });
+    const counts = strip(out.split('\n').find((l) => l.includes('30 critical')));
+    assert.equal(counts, '│  30 critical · 20 warnings · 10 info · 24 checks │');
+    if (!color) assert.doesNotMatch(out, /\x1b\[/);
+    assert.deepEqual(boxWidths(out), new Set([52]));
+  }
+  assert.deepEqual(boxWidths(renderTerminal(report, { color: false })), new Set([50]));
+  assert.deepEqual(boxWidths(renderTerminal(crowded, { color: false, width: 60 })), new Set([60]));
+});
